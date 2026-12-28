@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>日本ワインツーリズム学会（JWTS）｜Japan Wine Tourism Society</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-moss-left: 2px solid var(--secondary);
+      --label-tracking: 0.12em;
+
+      /* Shared tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Type scale (Narrative, tuned for Japanese readability) */
+      --display-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+      --headline-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--on-surface);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-xl) var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand-crest {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .masthead-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-shrink: 0;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      padding: 0.375rem 0.3125rem;
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      line-height: 1.1;
+      user-select: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Hero section */
+    .hero-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding-block: var(--space-xl);
+      border-bottom: var(--rule-linen);
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .hero-display {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .hero-subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0;
+      line-height: 1.75;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .hero-meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-md);
+    }
+    .washi-card-moss {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+    .washi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .washi-note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Monograph illustration frame */
+    .illustration-plate {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .illustration-plate svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .plate-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .plate-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* SVG palette classes (zero inline hex in HTML) */
+    .svg-ink { stroke: var(--on-surface); }
+    .svg-ink-fill { fill: var(--on-surface); }
+    .svg-moss { stroke: var(--secondary); }
+    .svg-moss-fill { fill: var(--secondary); }
+    .svg-cinnabar { stroke: var(--tertiary); }
+    .svg-cinnabar-fill { fill: var(--tertiary); }
+    .svg-ochre { stroke: var(--data-4); }
+    .svg-ochre-fill { fill: var(--data-4); }
+    .svg-linen-fill { fill: var(--background); }
+    .svg-washi-fill { fill: var(--surface-container-low); }
+    .svg-clay-fill { fill: var(--surface-container); }
+    .svg-hairline { stroke: var(--outline-variant); }
+    .svg-context { stroke: var(--data-context); }
+
+    /* Tab Navigation */
+    .tab-nav-wrap {
+      padding-top: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+      margin-bottom: var(--space-xl);
+    }
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      padding: 0.75rem 1.25rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      border-color: var(--outline-variant);
+      border-bottom: 2px solid var(--tertiary);
+    }
+    .tab-num {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+    .tab-btn[aria-selected="true"] .tab-num {
+      color: var(--tertiary);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-lg);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .subsection {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+    }
+    .sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.35;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Prose & Asymmetric Split */
+    .prose-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-body p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose-body p:last-child {
+      margin-bottom: 0;
+    }
+    .pull-note {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    /* Pillars & Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .pillar-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pillar-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .pillar-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Activity List (Compact 5 pillars) */
+    .activity-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .activity-item {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .activity-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .activity-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .activity-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Tables (Kiln spec: 1px sumi top/bottom header, linen row lines, no vertical rules) */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.kiln-table thead th {
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: 0.75rem var(--space-md);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    table.kiln-table tbody td {
+      border-bottom: var(--rule-linen);
+      padding: 0.875rem var(--space-md);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.kiln-table tbody tr:hover td {
+      background: var(--surface-container-low);
+    }
+    .col-role {
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+      width: 14rem;
+    }
+    .col-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      white-space: nowrap;
+      width: 11rem;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Plan Columns (Term 1 & Term 2) */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .term-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .term-panel.term-2 {
+      border-left-color: var(--secondary);
+    }
+    .term-badge {
+      display: inline-block;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .term-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .term-period {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .timeline-item {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .timeline-date {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline-content strong {
+      display: block;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: 2px;
+    }
+    .timeline-content span {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Filter chips & Reports */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .filter-chip {
+      min-height: 36px;
+      padding: 0.375rem 0.875rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule-sumi);
+    }
+    .report-row {
+      display: grid;
+      grid-template-columns: 7.5rem 7rem minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+      align-items: baseline;
+    }
+    .report-date {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .report-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 2px 8px;
+      text-align: center;
+    }
+    .report-tag.upcoming {
+      color: var(--tertiary);
+    }
+    .report-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0 0 4px;
+      color: var(--on-surface);
+    }
+    .report-summary {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+    .report-empty {
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Bylaws reader */
+    .bylaws-layout {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .bylaws-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-sm);
+    }
+    .bylaws-nav-btn {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.75rem;
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .bylaws-nav-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .bylaws-nav-btn[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      border-left-color: var(--tertiary);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .bylaws-content {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg) var(--space-xl);
+    }
+    .bylaws-chapter {
+      display: none;
+    }
+    .bylaws-chapter.active {
+      display: block;
+    }
+    .bylaws-chapter h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      color: var(--on-surface);
+    }
+    .article-block {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .article-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .article-head {
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .article-block p, .article-block ol, .article-block ul {
+      margin: 0 0 var(--space-xs);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+    .article-block ol, .article-block ul {
+      padding-left: 1.35rem;
+    }
+
+    /* Membership Flow & Fees */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .flow-step {
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .flow-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+    }
+    .flow-step-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .flow-step-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .dues-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .dues-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .dues-type {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      margin: 0;
+    }
+    .dues-amount {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.625rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .dues-amount small {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+    .dues-free-note {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      padding: var(--space-xs) 0;
+    }
+
+    /* Enrollment CTA & Interactive Fee Check */
+    .enroll-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .enroll-sim {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .sim-result {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    .form-url-box {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      word-break: break-all;
+      user-select: all;
+    }
+    .form-url-label {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 2px;
+    }
+
+    /* Secretariat Grid */
+    .secretariat-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+    .dl-list {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 9rem minmax(0, 1fr);
+      border-top: var(--rule-sumi);
+    }
+    .dl-list dt {
+      padding: 0.75rem var(--space-sm) 0.75rem 0;
+      border-bottom: var(--rule-linen);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+    }
+    .dl-list dd {
+      margin: 0;
+      padding: 0.75rem 0;
+      border-bottom: var(--rule-linen);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-sumi);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .footer-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-band,
+      .prose-grid,
+      .plan-grid,
+      .bylaws-layout,
+      .enroll-box,
+      .secretariat-grid {
+        grid-template-columns: 1fr;
+      }
+      .dues-grid {
+        grid-template-columns: 1fr;
+      }
+      .flow-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md);
+      }
+      .masthead {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .masthead-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .hero-meta-row {
+        grid-template-columns: 1fr;
+      }
+      .flow-steps {
+        grid-template-columns: 1fr;
+      }
+      .report-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      .dl-list {
+        grid-template-columns: 1fr;
+      }
+      .dl-list dt {
+        border-bottom: none;
+        padding-bottom: 2px;
+      }
+      .bylaws-content {
+        padding: var(--space-md);
+      }
+      .tab-btn {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="brand-lockup">
+        <!-- Botanical Vine & Scholarly Meridian Crest SVG -->
+        <svg class="brand-crest" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" class="svg-ink" stroke-width="1.25"/>
+          <circle cx="24" cy="24" r="17" class="svg-hairline" stroke-width="0.75" stroke-dasharray="2 2"/>
+          <path d="M24 9V39" class="svg-moss" stroke-width="1.25"/>
+          <path d="M16 20C16 14 24 12 24 12C24 12 32 14 32 20C32 25 27 28 24 28C21 28 16 25 16 20Z" class="svg-moss" stroke-width="1.25"/>
+          <circle cx="21" cy="31" r="2" class="svg-cinnabar-fill"/>
+          <circle cx="27" cy="31" r="2" class="svg-cinnabar-fill"/>
+          <circle cx="24" cy="35" r="2" class="svg-cinnabar-fill"/>
+        </svg>
+        <div class="brand-title-group">
+          <span class="brand-kicker">Japan Wine Tourism Society · JWTS</span>
+          <h1 class="brand-name">日本ワインツーリズム学会</h1>
+        </div>
+      </div>
+
+      <div class="masthead-right">
+        <button type="button" class="btn btn-primary" onclick="switchTab('membership', true)">入会案内・お申込み</button>
+        <div class="seal-stamp" aria-hidden="true">JWTS 2027</div>
+      </div>
+    </header>
+
+    <!-- Hero Band -->
+    <section class="hero-band" aria-label="学会の概要">
+      <div class="hero-copy">
+        <span class="hero-kicker">Est. 2027.01.01 // Terroir · Enotourism · Region</span>
+        <h2 class="hero-display">テロワールと旅が織りなす、<br>学際的知見と地域共創の場</h2>
+        <p class="hero-subhead">日本の風土に根ざしたワインツーリズム研究の体系化と地域振興へ</p>
+        <p class="hero-lede">
+          日本ワインツーリズム学会（JWTS）は、日本国内および国際的なワインツーリズムに関する学際的研究を推進し、産学官の連携と持続可能な地域振興に寄与することを目的として、2027年1月1日に発足する学術団体です。第1期（2027年1月〜3月）の会費無料期間よりご入会を受け付けております。
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" onclick="switchTab('membership', true)">入会手続き・会費を見る</button>
+          <button type="button" class="btn btn-secondary" onclick="switchTab('bylaws', true)">学会会則を読む</button>
+        </div>
+
+        <div class="hero-meta-row">
+          <div class="washi-card">
+            <div class="washi-label">学会発足日</div>
+            <div class="washi-value">2027年1月1日</div>
+            <div class="washi-note">第1期開始</div>
+          </div>
+          <div class="washi-card">
+            <div class="washi-label">第1期（1月〜3月）</div>
+            <div class="washi-value">会費無料</div>
+            <div class="washi-note">全会員種別対象</div>
+          </div>
+          <div class="washi-card">
+            <div class="washi-label">事務局</div>
+            <div class="washi-value">東京経済大学</div>
+            <div class="washi-note">山原一晃研究室</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calm Monochrome & Moss Illustration: Terraced Vineyards, Wine Glass & Academic Folio -->
+      <figure class="illustration-plate" style="margin:0;">
+  <img src="fig01.jpg" alt="日本ワインツーリズム学会のイメージ写真" style="max-height:320px; object-fit:cover;">     
+        <figcaption class="plate-caption">
+          <span class="plate-index">FIG. 01</span>
+          <span>"イメージフォト（場所：Dandelion Vineyards/南オーストラリア/撮影:Yamahara2024年11月）</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Primary Tab Navigation -->
+    <nav class="tab-nav-wrap" aria-label="学会案内セクション切り替え" id="main-tabs">
+      <div class="tablist" role="tablist">
+        <button type="button" role="tab" class="tab-btn" id="tab-overview" aria-controls="panel-overview" aria-selected="true" onclick="switchTab('overview', false)">
+          <span class="tab-num">01</span>学会概要・趣意
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-activities" aria-controls="panel-activities" aria-selected="false" onclick="switchTab('activities', false)">
+          <span class="tab-num">02</span>活動計画・報告
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-organization" aria-controls="panel-organization" aria-selected="false" onclick="switchTab('organization', false)">
+          <span class="tab-num">03</span>役員・事務局
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-bylaws" aria-controls="panel-bylaws" aria-selected="false" onclick="switchTab('bylaws', false)">
+          <span class="tab-num">04</span>会則
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-membership" aria-controls="panel-membership" aria-selected="false" onclick="switchTab('membership', false)">
+          <span class="tab-num">05</span>入会案内
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- PANEL 1: 学会概要・趣意 -->
+      <section id="panel-overview" class="tab-panel active" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 // Prospectus &amp; Mission</div>
+            <h2 class="section-title">学会概要・設立趣意</h2>
+            <p class="section-sub">日本の美しい農山漁村と食文化を、ワインツーリズムの知で未来へつなぐ</p>
+          </div>
+        </div>
+
+        <div class="prose-grid">
+          <div class="prose-body">
+            <p>
+              今日、世界の観光および地域振興において、「ワインツーリズム（Enotourism）」は単なる旅行形態を超え、重要な学術的・産業的研究テーマとして目覚ましい発展を遂げています。国際社会においては、世界的なワインツーリズム組織であるGWTO（Global Wine Tourism Organization）や、研究者や観光・旅行業界の実務家が参集する国際会議IWINETC（International Wine Tourism Conference）、さらにはWIGATIをはじめとする専門的な研究プラットフォームが構築され、「地域開発」「持続可能性（サステナビリティ）」「シビックプライドの醸成」に資する学際的学問として体系化が進んでいます。
+            </p>
+            <p>
+              翻って我が国に目を向けると、日本産ブドウを用いた日本ワインの品質向上や全国各地でのワイナリー数の増加、テロワール・ツーリズムへの注目の高まりなど、現場の熱量はかつてない広がりを見せています。しかしながら、国内においては「ワインツーリズム」を冠した独立した専門学会や、研究者・生産者・旅行事業者・自治体が一体となる持続的な研究ネットワークは未だ希少であり、国際的な学術コミュニティとの連携や体系的な知見の蓄積が急務となっています。
+            </p>
+            <div class="pull-note">
+              日本におけるワインツーリズム研究を国際水準へと発展させ、学術研究の成果を日本の地域活性化やワイン産業の健全な発展へと還元することを目指し、2027年1月1日付で「日本ワインツーリズム学会（JWTS）」を発足いたします。
+            </div>
+            <p>
+              東京経済大学に事務局を置き、観光学、地理学、経済学、経営学、農学、社会学など多様な学問領域の知見を融合させながら、理論と実践が共創する開かれた研究プラットフォームを展開してまいります。
+            </p>
+          </div>
+
+          <!-- Interdisciplinary Bridge Diagram SVG -->
+          <figure class="illustration-plate" style="margin:0;">
+            <svg viewBox="0 0 380 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="学術研究、産学官連携、国際ネットワークの3領域を結ぶ概念図">
+              <rect x="6" y="6" width="368" height="288" class="svg-linen-fill svg-hairline" stroke-width="1"/>
+              <!-- Connecting triangle / bridge -->
+              <polygon points="190,62 84,228 296,228" class="svg-washi-fill svg-moss" stroke-width="1.25" stroke-dasharray="4 3"/>
+              <!-- Center core -->
+              <circle cx="190" cy="172" r="40" class="svg-linen-fill svg-ink" stroke-width="1.4"/>
+              <circle cx="190" cy="172" r="34" class="svg-hairline" stroke-width="0.75"/>
+              <text x="190" y="168" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="13" font-weight="600" class="svg-ink-fill">JWTS</text>
+              <text x="190" y="184" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" class="svg-moss-fill">共創プラットフォーム</text>
+
+              <!-- Node 1: Academic & International -->
+              <rect x="108" y="24" width="164" height="44" rx="2" class="svg-washi-fill svg-ink" stroke-width="1.2"/>
+              <text x="190" y="50" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="11.5" font-weight="600" class="svg-ink-fill">学術研究・国際連携</text>
+              
+
+              <!-- Node 2: Industry & Producers -->
+              <rect x="18" y="222" width="144" height="48" rx="2" class="svg-washi-fill svg-ink" stroke-width="1.2"/>
+              <text x="90" y="243" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="11.5" font-weight="600" class="svg-ink-fill">ワイナリー・実務</text>
+              <text x="90" y="259" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" class="svg-cinnabar-fill">生産者・旅行・航空</text>
+
+              <!-- Node 3: Region & Policy -->
+              <rect x="218" y="222" width="144" height="48" rx="2" class="svg-washi-fill svg-ink" stroke-width="1.2"/>
+              <text x="290" y="243" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="11.5" font-weight="600" class="svg-ink-fill">地域振興・政策</text>
+              <text x="290" y="259" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" class="svg-moss-fill">自治体・DMO・観光庁連携</text>
+            </svg>
+            <figcaption class="plate-caption">
+              <span class="plate-index">FIG. 02</span>
+              <span>学際研究・産業実践・地域政策を架橋する学会構造</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 3 Pillars -->
+        <div class="subsection">
+          <h3 class="sub-title">本学会の3つの柱</h3>
+          <div class="card-grid">
+            <article class="pillar-card">
+              <span class="pillar-index">Pillar 01 // International</span>
+              <h4 class="pillar-title">学術研究の推進と国際ネットワーク</h4>
+              <p class="pillar-text">GWTOやIWINETCなどの国際組織と連携し、日本の優れた研究成果を世界に発信するとともに、地域経済・DX・サステナビリティ等の先端知見を導入します。</p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-index">Pillar 02 // Collaboration</span>
+              <h4 class="pillar-title">理論と実践の架け橋（産学官連携）</h4>
+              <p class="pillar-text">大学等の研究者のみならず、ワイナリー生産者、旅行業者、自治体関係者、ワイン愛好家が垣根を越えて集い、対話し共創する場を提供します。</p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-index">Pillar 03 // Sustainability</span>
+              <h4 class="pillar-title">地域活性化モデルの提示</h4>
+              <p class="pillar-text">観光学・地理学・経済学・経営学・農学・社会学の知見を融合し、日本各地のテロワールを活かした持続可能な観光まちづくりの具体策を提言します。</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 5 Core Activities -->
+        <div class="subsection">
+          <h3 class="sub-title">主な事業内容（会則第4条）</h3>
+          <div class="activity-list">
+            <div class="activity-item">
+              <span class="activity-code">Activity 01</span>
+              <h4 class="activity-name">学術大会および研究発表会の開催</h4>
+              <p class="activity-desc">年次大会および定例の研究発表会を通じ、多様な研究領域と実務現場の成果を共有します。</p>
+            </div>
+            <div class="activity-item">
+              <span class="activity-code">Activity 02</span>
+              <h4 class="activity-name">学会誌・研究紀要・ニュースレター発行</h4>
+              <p class="activity-desc">論文集、研究紀要、会員向けニュースレターを発行し、専門的知見のアーカイブ化を図ります。</p>
+            </div>
+            <div class="activity-item">
+              <span class="activity-code">Activity 03</span>
+              <h4 class="activity-name">国内外関連機関との学術交流・共同研究</h4>
+              <p class="activity-desc">国際会議・研究団体との連携および共同研究を推進します。</p>
+            </div>
+            <div class="activity-item">
+              <span class="activity-code">Activity 04</span>
+              <h4 class="activity-name">地域振興・サステナビリティ調査と政策提言</h4>
+              <p class="activity-desc">受入体制や二次交通、環境共生に関する実証研究に基づき、地域振興の施策を提言します。</p>
+            </div>
+            <div class="activity-item">
+              <span class="activity-code">Activity 05</span>
+              <h4 class="activity-name">シンポジウム・セミナー・視察研修会</h4>
+              <p class="activity-desc">公開シンポジウムやセミナーに加え、国内ワイン産地・ワイナリーの現地視察研修を実施します。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: 活動計画・報告 -->
+      <section id="panel-activities" class="tab-panel" role="tabpanel" aria-labelledby="tab-activities">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 // Activity Plan &amp; Reports</div>
+            <h2 class="section-title">活動計画・活動報告</h2>
+            <p class="section-sub">第1期（2027年1月〜3月）および第2期（2027年4月〜2028年3月）の計画と活動記録</p>
+          </div>
+        </div>
+
+        <div class="plan-grid">
+          <!-- Term 1 -->
+          <div class="term-panel">
+            <span class="term-badge">Term 01 // 立ち上げ・会員募集期</span>
+            <h3 class="term-heading">第1期 活動計画</h3>
+            <p class="term-period">2027年1月1日 〜 2027年3月31日（会費無料）</p>
+            <ul class="timeline-list">
+              <li class="timeline-item">
+                <span class="timeline-date">2027年1月1日</span>
+                <div class="timeline-content">
+                  <strong>学会正式発足・公式ホームページ公開</strong>
+                  <span>日本ワインツーリズム学会（JWTS）を正式に発足し、一般公開ホームページおよび会員募集を開始します。</span>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2027年1月〜3月</span>
+                <div class="timeline-content">
+                  <strong>第1期 会員募集（会費無料期間）</strong>
+                  <span>会則付則第6条に基づき、全会員種別とも年会費無料で入会を受け付けます。</span>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2027年1月〜2月</span>
+                <div class="timeline-content">
+                  <strong>第1回理事会（オンライン開催予定）</strong>
+                  <span>新規入会申込の承認審査および第2期の事業運営に向けた基本方針を協議します。</span>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2027年3月31日</span>
+                <div class="timeline-content">
+                  <strong>第1期会計年度 終了</strong>
+                  <span>第1期の事業報告および会計整理を行い、4月からの通常会計年度へ移行します。</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Term 2 -->
+          <div class="term-panel term-2">
+            <span class="term-badge">Term 02 // 通常会計年度・本格稼働期</span>
+            <h3 class="term-heading">第2期 活動計画</h3>
+            <p class="term-period">2027年4月1日 〜 2028年3月31日</p>
+            <ul class="timeline-list">
+              <li class="timeline-item">
+                <span class="timeline-date">2027年4月1日</span>
+                <div class="timeline-content">
+                  <strong>第2期（2027年度）通常会計年度 開始</strong>
+                  <span>正会員（年5,000円）、学生会員（年2,500円）、賛助会員（1口年10,000円以上）による本格事業を開始します。</span>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2027年6月</span>
+                <div class="timeline-content">
+                  <strong>定期総会（オンライン開催予定）</strong>
+                  <span>会則第14条第2項に基づき定期総会を開催し、事業報告・決算および第2期事業方針を審議します。</span>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2027年夏〜秋</span>
+                <div class="timeline-content">
+                  <strong>公開セミナー・産地視察企画・ニュースレター配信</strong>
+                  <span>オンライン公開セミナー、ブドウの収穫・仕込み期に合わせた国内ワイン産地視察研修会、デジタル版ニュースレターの配信を予定しています。</span>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2028年1月初旬〜3月</span>
+                <div class="timeline-content">
+                  <strong>第1回定期大会（リアル又はオンライン開催予定）</strong>
+                  <span>基調講演、会員による研究発表、情報交換会などを含む第1回定期大会の開催を予定しています（発表要旨募集は秋以降にご案内します）。</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Activity Reports Archive -->
+        <div class="subsection">
+          <div class="section-head" style="margin-bottom: var(--space-md);">
+            <div>
+              <div class="section-kicker">Archive // Activity Reports</div>
+              <h3 class="sub-title" style="margin-bottom:0;">活動報告</h3>
+            </div>
+          </div>
+          <p style="margin:0 0 var(--space-md); color:var(--on-surface-variant); font-size:0.9375rem;">
+            定期総会、公開セミナー、産地視察研修、定期大会などの開催報告および学会からのお知らせを順次公開いたします。
+          </p>
+
+          <div class="filter-bar" role="group" aria-label="活動報告の種別フィルタ">
+            <button type="button" class="filter-chip" aria-pressed="true" onclick="filterReports('all', this)">すべて</button>
+            <button type="button" class="filter-chip" aria-pressed="false" onclick="filterReports('notice', this)">学会発足・お知らせ</button>
+            <button type="button" class="filter-chip" aria-pressed="false" onclick="filterReports('meeting', this)">総会・大会</button>
+            <button type="button" class="filter-chip" aria-pressed="false" onclick="filterReports('seminar', this)">セミナー・視察</button>
+          </div>
+
+          <div id="reports-container" class="report-list">
+            <article class="report-row" data-category="notice">
+              <div class="report-date">2027.01.01</div>
+              <div><span class="report-tag">学会発足</span></div>
+              <div>
+                <h4 class="report-title">日本ワインツーリズム学会（JWTS）発足・公式ホームページ公開</h4>
+                <p class="report-summary">2027年1月1日付で日本ワインツーリズム学会が発足し、一般公開向け公式ホームページおよび第1期（2027年1月〜3月・会費無料）の入会受付を開始いたしました。</p>
+              </div>
+            </article>
+            <article class="report-row" data-category="meeting">
+              <div class="report-date">2027.06 予定</div>
+              <div><span class="report-tag upcoming">開催予定</span></div>
+              <div>
+                <h4 class="report-title">2027年度 定期総会（オンライン開催）</h4>
+                <p class="report-summary">開催後、議事概要および決議事項に関する活動報告を本欄に掲載いたします。</p>
+              </div>
+            </article>
+            <article class="report-row" data-category="seminar">
+              <div class="report-date">2027.夏〜秋 予定</div>
+              <div><span class="report-tag upcoming">開催予定</span></div>
+              <div>
+                <h4 class="report-title">第1回 公開セミナー・産地視察研修会</h4>
+                <p class="report-summary">公開セミナーおよび収穫・仕込み期の産地視察研修を実施後、開催報告を掲載いたします。</p>
+              </div>
+            </article>
+            <article class="report-row" data-category="meeting">
+              <div class="report-date">2028.01〜03 予定</div>
+              <div><span class="report-tag upcoming">開催予定</span></div>
+              <div>
+                <h4 class="report-title">第1回 定期大会（リアル又はオンライン開催）</h4>
+                <p class="report-summary">基調講演・研究発表プログラムの実施後、大会開催報告および発表記録を掲載いたします。</p>
+              </div>
+            </article>
+          </div>
+          <div id="reports-empty" class="report-empty" style="display:none;">
+            選択された区分に該当する活動報告はまだありません。今後の事業実施にあわせて順次掲載いたします。
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: 役員・事務局 -->
+      <section id="panel-organization" class="tab-panel" role="tabpanel" aria-labelledby="tab-organization">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 // Officers &amp; Secretariat</div>
+            <h2 class="section-title">役員一覧・事務局</h2>
+            <p class="section-sub">本学会の運営を担う役員および事務局連絡先のご案内</p>
+          </div>
+        </div>
+
+        <h3 class="sub-title">役員一覧</h3>
+        <div class="table-wrap">
+          <table class="kiln-table" aria-label="日本ワインツーリズム学会 役員一覧">
+            <thead>
+              <tr>
+                <th scope="col">役職</th>
+                <th scope="col">氏名</th>
+                <th scope="col">所属</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-role">会長</td>
+                <td class="col-name">中村 忠司</td>
+                <td>東京経済大学 教授</td>
+              </tr>
+              <tr>
+                <td class="col-role">副会長兼事務局長</td>
+                <td class="col-name">山原 一晃</td>
+                <td>東京経済大学 特命講師</td>
+              </tr>
+              <tr>
+                <td class="col-role">理事</td>
+                <td class="col-name">劉 詩蕾</td>
+                <td>株式会社JTB</td>
+              </tr>
+              <tr>
+                <td class="col-role">理事</td>
+                <td class="col-name">傍嶋 則之</td>
+                <td>宝塚医療大学観光学部 教授</td>
+              </tr>
+              <tr>
+                <td class="col-role">理事</td>
+                <td class="col-name">大村 美保</td>
+                <td>株式会社JAL航空みらいラボ グループ長／日本航空株式会社 兼務</td>
+              </tr>
+              <tr>
+                <td class="col-role">理事</td>
+                <td class="col-name">大原 高秋</td>
+                <td>高知工科大学データ＆イノベーション学群 教授</td>
+              </tr>
+              <tr>
+                <td class="col-role">監事</td>
+                <td class="col-name">安田 亘宏</td>
+                <td>旅の創造研究所 所長</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="subsection">
+          <h3 class="sub-title">事務局情報</h3>
+          <div class="secretariat-grid">
+            <div class="washi-card-moss">
+              <div class="washi-label">Secretariat Office</div>
+              <p style="margin:0 0 var(--space-md); font-family: var(--font-headline); font-weight:600; font-size:1.125rem;">
+                日本ワインツーリズム学会 事務局
+              </p>
+              <dl class="dl-list">
+                <dt>所在地</dt>
+                <dd>〒185-8502<br>東京都国分寺市南町1-7-34<br>東京経済大学 コミュニケーション学部 第一研究センター1601（山原一晃研究室）</dd>
+                <dt>電話番号</dt>
+                <dd class="tabular">042-328-7842</dd>
+                <dt>E-mail</dt>
+                <dd><a href="mailto:jwts.office@gmail.com">jwts.office@gmail.com</a></dd>
+              </dl>
+            </div>
+
+            <figure class="illustration-plate" style="margin:0; justify-content:space-between;">
+              <svg viewBox="0 0 360 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="研究センターと交流の場を表す落ち着いた線画イラスト">
+                <rect x="6" y="6" width="348" height="198" class="svg-linen-fill svg-hairline" stroke-width="1"/>
+                <!-- Architectural library / research building silhouette -->
+                <line x1="26" y1="166" x2="334" y2="166" class="svg-ink" stroke-width="1.3"/>
+                <rect x="68" y="68" width="224" height="98" class="svg-washi-fill svg-ink" stroke-width="1.2"/>
+                <path d="M56 68L180 34L304 68H56Z" class="svg-clay-fill svg-ink" stroke-width="1.2"/>
+                <!-- Columns / Windows -->
+                <line x1="106" y1="68" x2="106" y2="166" class="svg-hairline" stroke-width="1"/>
+                <line x1="180" y1="68" x2="180" y2="166" class="svg-hairline" stroke-width="1"/>
+                <line x1="254" y1="68" x2="254" y2="166" class="svg-hairline" stroke-width="1"/>
+                <rect x="82" y="88" width="16" height="28" class="svg-linen-fill svg-moss" stroke-width="1"/>
+                <rect x="134" y="88" width="16" height="28" class="svg-linen-fill svg-moss" stroke-width="1"/>
+                <rect x="210" y="88" width="16" height="28" class="svg-linen-fill svg-moss" stroke-width="1"/>
+                <rect x="262" y="88" width="16" height="28" class="svg-linen-fill svg-moss" stroke-width="1"/>
+                <rect x="164" y="122" width="32" height="44" class="svg-clay-fill svg-ink" stroke-width="1.2"/>
+                <!-- Botanical trees beside campus -->
+                <circle cx="44" cy="128" r="14" class="svg-moss-fill" opacity="0.28"/>
+                <line x1="44" y1="128" x2="44" y2="166" class="svg-moss" stroke-width="1.2"/>
+                <circle cx="316" cy="128" r="14" class="svg-moss-fill" opacity="0.28"/>
+                <line x1="316" y1="128" x2="316" y2="166" class="svg-moss" stroke-width="1.2"/>
+              </svg>
+              <figcaption class="plate-caption">
+                <span class="plate-index">OFFICE</span>
+                <span>ご入会・研究発表・視察研修・連携に関するお問い合わせはメールまたはお電話にて承ります</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: 会則 -->
+      <section id="panel-bylaws" class="tab-panel" role="tabpanel" aria-labelledby="tab-bylaws">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 // Society Bylaws</div>
+            <h2 class="section-title">日本ワインツーリズム学会 会則</h2>
+            <p class="section-sub">2027年1月1日施行（全5章20条および付則）</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-mono" onclick="showAllBylaws(this)" id="btn-show-all-bylaws">全条文を一覧表示</button>
+        </div>
+
+        <div class="bylaws-layout">
+          <div class="bylaws-nav" role="group" aria-label="会則の章選択">
+            <button type="button" class="bylaws-nav-btn" aria-pressed="true" onclick="selectBylawsChapter('ch1', this)">第1章 総則（第1条〜第4条）</button>
+            <button type="button" class="bylaws-nav-btn" aria-pressed="false" onclick="selectBylawsChapter('ch2', this)">第2章 会員（第5条〜第9条）</button>
+            <button type="button" class="bylaws-nav-btn" aria-pressed="false" onclick="selectBylawsChapter('ch3', this)">第3章 役員および組織（第10条〜第13条）</button>
+            <button type="button" class="bylaws-nav-btn" aria-pressed="false" onclick="selectBylawsChapter('ch4', this)">第4章 会議および意思決定（第14条〜第16条）</button>
+            <button type="button" class="bylaws-nav-btn" aria-pressed="false" onclick="selectBylawsChapter('ch5', this)">第5章 会計および財産管理（第17条〜第20条）</button>
+            <button type="button" class="bylaws-nav-btn" aria-pressed="false" onclick="selectBylawsChapter('sup', this)">付則（第1条〜第6条）</button>
+          </div>
+
+          <div class="bylaws-content">
+            <!-- Chapter 1 -->
+            <div class="bylaws-chapter active" id="bylaws-ch1">
+              <h3>第1章 総則</h3>
+              <div class="article-block">
+                <div class="article-head">第1条（名称）</div>
+                <p>本会は、日本ワインツーリズム学会（英語名：Japan Wine Tourism Society、略称：「JWTS」）と称する。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第2条（事務所）</div>
+                <p>本会の事務局（主たる事務所）は、以下の所在地に置く。<br>
+                〒185-8502 東京都国分寺市南町1-7-34 東京経済大学 コミュニケーション学部 山原一晃研究室 第一研究センター1601<br>
+                （連絡先 TEL：042-328-7842 ／ E-mail：jwts.office@gmail.com）</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第3条（目的）</div>
+                <p>本会は、日本国内および国際的なワインツーリズム（ワイン観光）に関する学際的研究の推進、産業界・官公庁との連携、および地域振興への寄与を目的とする。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第4条（事業）</div>
+                <p>本会は、前条の目的を達成するため、次の事業を行う。</p>
+                <ol>
+                  <li>学術大会（年次大会）および研究発表会の開催</li>
+                  <li>学会誌、論文集、研究紀要、およびニュースレター等の発行</li>
+                  <li>国内外の関連諸団体との学術的交流および共同研究の推進</li>
+                  <li>地域振興・サステナビリティ向上等に関する調査・研究および政策提言</li>
+                  <li>シンポジウム、セミナー、講演会、および研修会の開催</li>
+                  <li>その他本会の目的を達成するために必要と認められる事業</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Chapter 2 -->
+            <div class="bylaws-chapter" id="bylaws-ch2">
+              <h3>第2章 会員</h3>
+              <div class="article-block">
+                <div class="article-head">第5条（会員の種別）</div>
+                <p>本会の構成員（会員）は、次の4種とする。</p>
+                <ol>
+                  <li>正会員：本会の趣旨に賛同する研究者、教育関係者、産業界実務者、その他個人</li>
+                  <li>学生会員：大学、大学院、専門学校等に在籍し、本会の趣旨に賛同する学生</li>
+                  <li>賛助会員：本会の趣旨および事業を賛助するワイナリー、企業、自治体、団体、または個人</li>
+                  <li>名誉会員：本会に特に顕著な功績のあった者で、理事会の推薦を経て総会で承認された個人</li>
+                </ol>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第6条（入会）</div>
+                <p>本会に入会を希望する者は、所定の入会申込書に必要事項を記入の上、事務局に提出し、理事会の承認を得なければならない。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第7条（会費）</div>
+                <p>会員は、総会において定める次の年会費を前納しなければならない。ただし、設立当初の第1期の会費については付則第6条の定めによる。</p>
+                <ol>
+                  <li>正会員：年 5,000円</li>
+                  <li>学生会員：年 2,500円</li>
+                  <li>賛助会員：年 10,000円（1口以上）</li>
+　　　　　　　　　　<li>名誉会員：年会費免除</li>
+                </ol>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第8条（退会・除名・構成員の変更と団体の存続）</div>
+                <p>1. 会員が退会しようとするときは、理由を付した退会届を事務局に提出しなければならない。</p>
+                <p>2. 会員が次の各号のいずれかに該当するときは、理事会の決議を経て、会長がこれを除名することができる。<br>
+                (1) 本会の名誉を著しく傷つけ、または本会の設立目的に反する行為があったとき<br>
+                (2) 年会費を2年以上滞納したとき</p>
+                <p>3. 本会は、構成員（会員）に異動・変更が生じた場合であっても、団体としてはそのまま存続するものとする。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第9条（持分払戻しの禁止）</div>
+                <p>会員が退会、除名、その他の事由によりその資格を喪失した場合、既納の会費その他本会の財産に対する持分の払い戻しを請求することはできない。また、会員は、本会解散時においても団体の財産を個人の持分として分配を受ける権利を有しない。</p>
+              </div>
+            </div>
+
+            <!-- Chapter 3 -->
+            <div class="bylaws-chapter" id="bylaws-ch3">
+              <h3>第3章 役員および組織</h3>
+              <div class="article-block">
+                <div class="article-head">第10条（役員の構成）</div>
+                <p>本会に次の役員を置く。</p>
+                <ol>
+                  <li>会長（学会長）：1名</li>
+                  <li>副会長：1名</li>
+                  <li>理事：若干名（会長、副会長、事務局長を含む）</li>
+                  <li>事務局長：1名</li>
+                  <li>監事（会計監査）：1名以上2名以内</li>
+                </ol>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第11条（役員の選任）</div>
+                <p>1. 会長、副会長、理事、事務局長、および監事は、総会において会員の中から選任する。</p>
+                <p>2. 監事は、本会の理事、事務局員、またはその他の職員を兼ねることはできない。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第12条（役員の職務と権限・代表権）</div>
+                <p>1. 会長は、本会を代表し、その会務を総括する。会長が本会の「代表者」となる。</p>
+                <p>2. 副会長は、会長を補佐し、会長に会務の遂行が困難な事情が生じたときは、その職務を代行する。</p>
+                <p>3. 理事は、理事会を構成し、会務の重要事項を審議・決定する。</p>
+                <p>4. 事務局長は、事務局を統括し、日常の会務および会計実務を執行する。</p>
+                <p>5. 監事は、本会の会計および財産の管理状況、並びに役員の業務執行の状況を監査し、その結果を総会に報告する。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第13条（役員の任期）</div>
+                <p>役員の任期は2年とする。ただし、再任を妨げない。任期満了後であっても、後任者が就任するまではその職務を行わなければならない。</p>
+              </div>
+            </div>
+
+            <!-- Chapter 4 -->
+            <div class="bylaws-chapter" id="bylaws-ch4">
+              <h3>第4章 会議および意思決定（多数決の原則）</h3>
+              <div class="article-block">
+                <div class="article-head">第14条（総会）</div>
+                <p>1. 総会は、本会の最高意思決定機関であり、正会員および学生会員をもって構成する。</p>
+                <p>2. 定期総会は、毎年1回、会計年度終了後3ヶ月以内に開催する。また、会長が必要と認めたとき、または正会員の3分の1以上の請求があったとき、臨時総会を開催できる。</p>
+                <p>3. 総会は、次の事項を審議し、決議する。<br>
+                (1) 会則の制定および変更　(2) 役員の選任および解任　(3) 収支予算および事業計画の承認<br>
+                (4) 収支決算および監査報告の承認　(5) その他、本会の運営に関する重要事項</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第15条（総会の議決方法・多数決の原則）</div>
+                <p>1. 総会の議長は、会長がこれにあたる。</p>
+                <p>2. 総会の議事は、出席した議決権を有する会員の過半数（多数決）をもって決し、可否同数のときは、議長の決するところによる。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第16条（理事会）</div>
+                <p>1. 理事会は、監事を除く役員をもって構成する。（監事の出席は任意とする。）</p>
+                <p>2. 理事会は、総会の決議に基づき、本会の業務を執行する。</p>
+　　　　　　　　　<p>3. 理事会の議決は、出席理事の過半数（多数決）をもって決し、可否同数のときは、議長の決するところによる。</p>
+
+              </div>
+            </div>
+
+            <!-- Chapter 5 -->
+            <div class="bylaws-chapter" id="bylaws-ch5">
+              <h3>第5章 会計および財産管理</h3>
+              <div class="article-block">
+                <div class="article-head">第17条（財産の構成）</div>
+                <p>本会の財産は、次に掲げるものをもって構成する。<br>
+                1. 年会費　2. 事業に伴う収入（大会参加費等）　3. 寄付金および協賛金　4. 資産から生じる利息その他の収入</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第18条（財産の管理方法）</div>
+                <p>1. 本会の財産は、事務局長が管理し、その具体的な管理方法は理事会の承認を経て定める。</p>
+                <p>2. 本会の資金を保管する預金口座は、郵便局（ゆうちょ銀行）等の金融機関に開設し、その名義は「日本ワインツーリズム学会長」とする。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第19条（会計年度）</div>
+                <p>本会の会計年度は、毎年4月1日に始まり、翌年3月31日に終わる。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第20条（収支決算および監査・報告）</div>
+                <p>1. 事務局長は、毎会計年度終了後、収支決算書および事業報告書を作成し、監事の監査を受けなければならない。</p>
+                <p>2. 会長は、監事の監査報告書を添えて、収支決算および事業報告を定期総会に提出し、その承認を得なければならない。</p>
+              </div>
+            </div>
+
+            <!-- Supplementary Provisions -->
+            <div class="bylaws-chapter" id="bylaws-sup">
+              <h3>付則</h3>
+              <div class="article-block">
+                <div class="article-head">第1条（設立日）</div>
+                <p>本会は、2027年1月1日をもって設立する。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第2条（最初の役員）</div>
+                <p>本会の設立当初の役員は、第11条の規定にかかわらず、次の通りとする。</p>
+                <ul>
+                  <li>会長（学会長・代表者）：中村 忠司（東京経済大学 教授）</li>
+                  <li>副会長：山原 一晃（東京経済大学 特命講師）</li>
+                  <li>理事：劉 詩蕾（株式会社JTB）</li>
+                  <li>理事：傍嶋 則之（宝塚医療大学観光学部 教授）</li>
+                  <li>理事：大村 美保（株式会社JAL航空みらいラボ グループ長／日本航空株式会社 兼務）</li>
+                  <li>理事：大原 高秋（高知工科大学データ＆イノベーション学群 教授）</li>
+                  <li>事務局長：山原 一晃（東京経済大学 特命講師、副会長兼務）</li>
+                  <li>監事（会計監査）：安田 亘宏（旅の創造研究所 所長）</li>
+                </ul>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第3条（設立当初の会計年度）</div>
+                <p>本会の設立当初の会計年度（第1期）は、第19条の規定にかかわらず、設立の日（2027年1月1日）から2027年3月31日までとする。なお、第2期会計年度は2027年4月1日から2028年3月31日までとし、以降、第19条の定めによる通常年度に移行する。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第4条（施行日）</div>
+                <p>本会則は、2027年1月1日より施行する。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第5条（設立当初の兼務に関する特例）</div>
+                <p>本会の設立当初の最初の任期（2年間）に限り、業務の円滑な移行および立ち上げ事務の効率化を図るため、第10条および第11条の規定にかかわらず、副会長が事務局長を兼務することを妨げない。ただし、この特例は恒常的なものではなく、次期以降は原則として独立してそれぞれの役員を選出するものとする。</p>
+              </div>
+              <div class="article-block">
+                <div class="article-head">第6条（設立当初・第1期の会費に関する特例）</div>
+                <p>第7条の規定にかかわらず、設立当初の第1期（2027年1月1日から2027年3月31日まで）については、会員の年会費は徴収しない（無料とする）。第7条に定める年会費の徴収は、第2期（2027年4月1日開始）より適用する。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 5: 入会案内 -->
+      <section id="panel-membership" class="tab-panel" role="tabpanel" aria-labelledby="tab-membership">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">05 // Membership &amp; Application</div>
+            <h2 class="section-title">入会案内・お申込み</h2>
+            <p class="section-sub">第1期（2027年1月〜3月）は全種別とも会費無料。第2期（4月〜）より通常年会費となります。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-title">ご入会の手続き（4段階）</h3>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <span class="flow-step-num">STEP 01</span>
+            <h4 class="flow-step-title">フォームからの申し込み</h4>
+            <p class="flow-step-desc">下記の専用Googleフォームより、希望会員種別・ご所属・ご連絡先等の必要事項をご送信ください。</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">STEP 02</span>
+            <h4 class="flow-step-title">理事会での承認</h4>
+            <p class="flow-step-desc">会則第6条に基づき、理事会にて入会申込内容を確認・承認のうえ、事務局よりご連絡いたします。</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">STEP 03</span>
+            <h4 class="flow-step-title">初年度会費のお振込み完了</h4>
+            <p class="flow-step-desc">第1期（2027年1〜3月）は会費無料です。第2期（2027年4月〜）以降は所定の年会費をご納入ください。</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">STEP 04</span>
+            <h4 class="flow-step-title">会員</h4>
+            <p class="flow-step-desc">手続き完了後、正式に会員として登録され、定期大会での研究発表やニュースレター配信等の案内をお送りします。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-title">会員種別と年会費</h3>
+        <div class="dues-grid">
+          <article class="dues-card">
+            <span class="pillar-index">Regular Member</span>
+            <h4 class="dues-type">正会員</h4>
+            <div class="dues-amount">5,000円 <small>/ 年（第2期〜）</small></div>
+            <div class="dues-free-note">第1期（2027年1月1日〜3月31日）：無料</div>
+            <p class="pillar-text">本会の趣旨に賛同する研究者、教育関係者、ワイナリー・観光・旅行業界の実務者、自治体担当者、その他個人の方。</p>
+          </article>
+          <article class="dues-card">
+            <span class="pillar-index">Student Member</span>
+            <h4 class="dues-type">学生会員</h4>
+            <div class="dues-amount">2,500円 <small>/ 年（第2期〜）</small></div>
+            <div class="dues-free-note">第1期（2027年1月1日〜3月31日）：無料</div>
+            <p class="pillar-text">大学、大学院、専門学校等に在籍し、本会の趣旨に賛同する学生の方。</p>
+          </article>
+          <article class="dues-card">
+            <span class="pillar-index">Supporting Member</span>
+            <h4 class="dues-type">賛助会員</h4>
+            <div class="dues-amount">10,000円以上 <small>/ 口・年（第2期〜）</small></div>
+            <div class="dues-free-note">第1期（2027年1月1日〜3月31日）：無料</div>
+            <p class="pillar-text">本会の趣旨および事業を賛助いただけるワイナリー、企業、自治体、DMO・観光協会、各種団体または個人の方。</p>
+          </article>
+        </div>
+
+        <div class="enroll-box">
+          <div>
+            <div class="section-kicker" style="color:var(--tertiary);">Official Application Form</div>
+            <h3 class="sub-title" style="margin-bottom:var(--space-sm);">入会申込フォームへ進む</h3>
+            <p style="margin:0 0 var(--space-md); font-size:0.9375rem; color:var(--on-surface);">
+              日本ワインツーリズム学会（JWTS）へのご入会は、下記の公式Googleフォームよりお申し込みいただけます。会則をご確認のうえお手続きください。
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+              <button type="button" class="btn btn-primary" id="copy-form-btn" onclick="copyFormUrl(this)">
+                入会申込フォームURLをコピー
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="switchTab('bylaws', true)">会則を確認する</button>
+            </div>
+            <div class="form-url-box">
+              <span class="form-url-label">公式入会申込フォーム（Googleフォーム）URL：</span>
+              https://docs.google.com/forms/d/e/1FAIpQLSfDXTYFv1M6oMl62nw3GoZRy0Tg1n2RYR9iR98BeDKfgXp7PA/viewform
+            </div>
+            <p style="margin:var(--space-sm) 0 0; font-size:0.8125rem; color:var(--on-surface-variant);">
+              ご不明点は事務局（<a href="mailto:jwts.office@gmail.com">jwts.office@gmail.com</a> ／ TEL：042-328-7842）までお問い合わせください。
+            </p>
+          </div>
+
+          <div class="enroll-sim">
+            <div class="washi-label" style="margin-bottom:0;">会費・適用時期の確認ツール</div>
+            <div class="field-group">
+              <label class="field-label" for="sim-member-type">ご希望の会員種別</label>
+              <select class="field-select" id="sim-member-type" onchange="updateFeeSim()">
+                <option value="regular">正会員（一般・研究者・実務者）</option>
+                <option value="student">学生会員（大学・大学院・専門学校等）</option>
+                <option value="supporting">賛助会員（1口あたり）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sim-term">ご入会時期の目安</label>
+              <select class="field-select" id="sim-term" onchange="updateFeeSim()">
+                <option value="term1">第1期（2027年1月1日〜3月31日）</option>
+                <option value="term2">第2期（2027年4月1日〜2028年3月31日）</option>
+              </select>
+            </div>
+            <div class="sim-result" id="sim-result-box">
+              <strong>第1期会費：0円（無料）</strong><br>
+              <span>第2期（2027年4月1日〜）以降は年額 5,000円となります。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>
+        <strong>日本ワインツーリズム学会（JWTS）事務局</strong><br>
+        〒185-8502 東京都国分寺市南町1-7-34 東京経済大学 コミュニケーション学部 第一研究センター1601（山原一晃研究室）
+      </div>
+      <div class="footer-mono">
+        TEL 042-328-7842 · jwts.office@gmail.com · © 2027 Japan Wine Tourism Society
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(tabKey, shouldScroll) {
+      const tabKeys = ['overview', 'activities', 'organization', 'bylaws', 'membership'];
+      tabKeys.forEach((key) => {
+        const btn = document.getElementById(`tab-${key}`);
+        const panel = document.getElementById(`panel-${key}`);
+        const isTarget = key === tabKey;
+        if (btn) {
+          btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        }
+        if (panel) {
+          if (isTarget) {
+            panel.classList.add('active');
+          } else {
+            panel.classList.remove('active');
+          }
+        }
+      });
+
+      if (shouldScroll) {
+        const nav = document.getElementById('main-tabs');
+        if (nav) {
+          nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function filterReports(category, triggerBtn) {
+      const buttons = document.querySelectorAll('.filter-chip');
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn === triggerBtn ? 'true' : 'false');
+      });
+
+      const rows = document.querySelectorAll('#reports-container .report-row');
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const rowCat = row.getAttribute('data-category');
+        const show = category === 'all' || rowCat === category;
+        row.style.display = show ? '' : 'none';
+        if (show) visibleCount += 1;
+      });
+
+      const emptyEl = document.getElementById('reports-empty');
+      if (emptyEl) {
+        emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+    }
+
+    function selectBylawsChapter(chapterKey, triggerBtn) {
+      const allBtn = document.getElementById('btn-show-all-bylaws');
+      if (allBtn) {
+        allBtn.textContent = '全条文を一覧表示';
+        allBtn.dataset.mode = 'single';
+      }
+
+      const navBtns = document.querySelectorAll('.bylaws-nav-btn');
+      navBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn === triggerBtn ? 'true' : 'false');
+      });
+
+      const chapters = document.querySelectorAll('.bylaws-chapter');
+      chapters.forEach((ch) => {
+        if (ch.id === `bylaws-${chapterKey}`) {
+          ch.classList.add('active');
+        } else {
+          ch.classList.remove('active');
+        }
+      });
+    }
+
+    function showAllBylaws(triggerBtn) {
+      const isShowingAll = triggerBtn.dataset.mode === 'all';
+      const chapters = document.querySelectorAll('.bylaws-chapter');
+      const navBtns = document.querySelectorAll('.bylaws-nav-btn');
+
+      if (isShowingAll) {
+        triggerBtn.dataset.mode = 'single';
+        triggerBtn.textContent = '全条文を一覧表示';
+        chapters.forEach((ch, idx) => {
+          if (idx === 0) ch.classList.add('active');
+          else ch.classList.remove('active');
+        });
+        navBtns.forEach((btn, idx) => {
+          btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+        });
+      } else {
+        triggerBtn.dataset.mode = 'all';
+        triggerBtn.textContent = '章別表示に戻す';
+        chapters.forEach((ch) => ch.classList.add('active'));
+        navBtns.forEach((btn) => btn.setAttribute('aria-pressed', 'false'));
+      }
+    }
+
+    function updateFeeSim() {
+      const typeEl = document.getElementById('sim-member-type');
+      const termEl = document.getElementById('sim-term');
+      const outEl = document.getElementById('sim-result-box');
+      if (!typeEl || !termEl || !outEl) return;
+
+      const feeMap = {
+        regular: { name: `正会員`, amount: `5,000円` },
+        student: { name: `学生会員`, amount: `2,500円` },
+        supporting: { name: `賛助会員（1口あたり）`, amount: `10,000円以上` }
+      };
+      const selected = feeMap[typeEl.value] || feeMap.regular;
+
+      if (termEl.value === 'term1') {
+        outEl.innerHTML = `<strong>第1期会費：0円（無料）</strong><br><span>${selected.name}として第1期にご入会いただいた場合、2027年3月31日までは無料です。第2期（4月1日〜）以降は年額 ${selected.amount} となります。</span>`;
+      } else {
+        outEl.innerHTML = `<strong>第2期 年会費：${selected.amount}</strong><br><span>${selected.name}の2027年度（2027年4月1日〜2028年3月31日）年会費です。理事会承認後のご納入となります。</span>`;
+      }
+    }
+
+    function copyFormUrl(triggerBtn) {
+      const formUrl = `https://docs.google.com/forms/d/e/1FAIpQLSfDXTYFv1M6oMl62nw3GoZRy0Tg1n2RYR9iR98BeDKfgXp7PA/viewform`;
+      const markCopied = () => {
+        if (!triggerBtn) return;
+        const orig = triggerBtn.textContent;
+        triggerBtn.textContent = `URLをコピーしました`;
+        setTimeout(() => {
+          triggerBtn.textContent = `入会申込フォームURLをコピー`;
+        }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(formUrl).then(markCopied).catch(() => {
+          fallbackCopyText(formUrl);
+          markCopied();
+        });
+      } else {
+        fallbackCopyText(formUrl);
+        markCopied();
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Keyboard navigation for ARIA tablist
+    (function initTabKeyboard() {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const keyOrder = ['overview', 'activities', 'organization', 'bylaws', 'membership'];
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('keydown', (e) => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            switchTab(keyOrder[nextIdx], false);
+            tabs[nextIdx].focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
